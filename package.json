@@ -1,0 +1,39 @@
+{
+  "name": "social-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start:dev": "cross-env NODE_ENV=development npm run watch",
+    "watch": "tsc && concurrently \"tsc -w --preserveWatchOutput\" \"node --watch dist/main.js\"",
+    "start:prod": "tsc && cross-env NODE_ENV=production node dist/main.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.3.4",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "nodemailer": "^10.6.3",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "typescript": "^5.9.3"
+  }
+}
