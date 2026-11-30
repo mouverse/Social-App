@@ -27,3 +27,8 @@ export enum EmailEvent {
   signup = "signup",
   forgotPassword = "forgot-password",
 }
+
+export enum Availability {
+  public = "public",
+  onlyMe = "onlyMe",
+}

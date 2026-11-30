@@ -17,6 +17,11 @@ export class ForbiddenException extends ApplicationException {
     super(message, 403);
   }
 }
+export class NotFoundException extends ApplicationException {
+  constructor(message = "Not found") {
+    super(message, 404);
+  }
+}
 export class ConflictException extends ApplicationException {
   constructor(message = "Conflict") {
     super(message, 409);
