@@ -1,5 +1,5 @@
 import { NotFoundException } from "../../common/exceptions";
-import { commentRepository, postRepository } from "../../common/repositories";
+import { commentRepository, notificationRepository, postRepository } from "../../common/repositories";
 import { PaginationDto, visiblePostFilter } from "../../common/utils";
 import { HUser } from "../../database/models";
 import { CreatePostDto, UpdatePostDto } from "./dto/post.dto";
@@ -12,7 +12,7 @@ class PostService {
   }
 
   list({ page, limit }: PaginationDto, user: HUser) {
-    return postRepository.paginate({ filter: { createdBy: user._id }, page, limit, populate: author });
+    return postRepository.paginate({ filter: { createdBy: user._id }, page, limit, populate: [author] });
   }
 
   async get(postId: string, user: HUser) {
@@ -31,6 +31,7 @@ class PostService {
     const { deletedCount } = await postRepository.deleteOne({ _id: postId, createdBy: user._id });
     if (!deletedCount) throw new NotFoundException("Post not found");
     await commentRepository.deleteMany({ postId });
+    await notificationRepository.deleteMany({ postId });
   }
 }
 

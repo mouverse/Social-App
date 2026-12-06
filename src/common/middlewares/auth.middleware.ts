@@ -2,7 +2,8 @@ import { NextFunction, Request, Response } from "express";
 import { HUser } from "../../database/models/user.model";
 import { TokenType } from "../enums";
 import { UnauthorizedException } from "../exceptions";
-import { TokenPayload, tokenService } from "../services/token.service";
+import { TokenPayload } from "../interfaces";
+import { tokenService } from "../services/token.service";
 
 declare global {
   namespace Express {

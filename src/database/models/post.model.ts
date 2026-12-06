@@ -1,13 +1,6 @@
-import { HydratedDocument, Schema, Types, model } from "mongoose";
+import { HydratedDocument, Schema, model } from "mongoose";
 import { Availability } from "../../common/enums";
-
-export interface IPost {
-  content: string;
-  availability: Availability;
-  createdBy: Types.ObjectId;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
+import { IPost } from "../../common/interfaces";
 
 const postSchema = new Schema<IPost>(
   {

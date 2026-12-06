@@ -11,11 +11,9 @@ import {
 import { HUser } from "../../database/models/user.model";
 import { Role, TokenType } from "../enums";
 import { UnauthorizedException } from "../exceptions";
+import { LoginCredentials, TokenPayload } from "../interfaces";
 import { userRepository } from "../repositories/user.repository";
 import { cacheService } from "./cache.service";
-
-export type TokenPayload = { sub: string; jti: string; aud: [Role, TokenType]; iat: number; issuedAt: number };
-export type LoginCredentials = { accessToken: string; refreshToken: string };
 
 const secrets: Record<Role, Record<TokenType, string>> = {
   [Role.user]: { access: USER_ACCESS_TOKEN_SECRET, refresh: USER_REFRESH_TOKEN_SECRET },

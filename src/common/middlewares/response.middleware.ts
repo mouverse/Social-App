@@ -1,6 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-
-export type ApiResponse = { status?: number; message: string; data?: unknown };
+import { ApiResponse } from "../interfaces";
 
 export const responseFormatter =
   (handler: (req: Request, res: Response, next: NextFunction) => Promise<ApiResponse>) =>

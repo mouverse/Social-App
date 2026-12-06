@@ -1,4 +1,5 @@
-import { CommentModel, IComment } from "../../database/models/comment.model";
+import { CommentModel } from "../../database/models/comment.model";
+import { IComment } from "../interfaces";
 import { BaseRepository } from "./base.repository";
 
 class CommentRepository extends BaseRepository<IComment> {

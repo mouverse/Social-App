@@ -1,8 +1,7 @@
 import { EventEmitter } from "node:events";
 import { EmailEvent } from "../enums";
+import { EmailPayload } from "../interfaces";
 import { mailService } from "../services/mail.service";
-
-export type EmailPayload = { to: string; otp: string; minutes: number };
 
 const subjects: Record<EmailEvent, string> = {
   [EmailEvent.signup]: "Confirm your email",

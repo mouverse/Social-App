@@ -4,7 +4,7 @@ import { ORIGINS, PORT } from "./config/config.service";
 import { globalErrorHandler } from "./common/middlewares";
 import { cacheService } from "./common/services";
 import { connectDB } from "./database";
-import { authRouter, postRouter } from "./modules";
+import { authRouter, notificationRouter, postRouter } from "./modules";
 
 const bootstrap = async () => {
   await connectDB();
@@ -18,6 +18,7 @@ const bootstrap = async () => {
   });
   app.use("/auth", authRouter);
   app.use("/post", postRouter);
+  app.use("/notification", notificationRouter);
 
   app.use((_req, res) => {
     res.status(404).json({ message: "Route not found" });

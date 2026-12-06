@@ -1,25 +1,8 @@
 import { HydratedDocument, Schema, model } from "mongoose";
 import { Gender, Provider, Role } from "../../common/enums";
+import { IUser } from "../../common/interfaces";
 import { encrypt } from "../../common/security/encryption";
 import { hash } from "../../common/security/hash";
-
-export interface IUser {
-  firstName: string;
-  lastName: string;
-  fullName?: string;
-  email: string;
-  password?: string;
-  DOB?: Date;
-  gender?: Gender;
-  phone?: string;
-  profileImage?: string;
-  provider: Provider;
-  role: Role;
-  confirmEmail: boolean;
-  changeCredentialsAt?: number;
-  createdAt?: Date;
-  updatedAt?: Date;
-}
 
 const userSchema = new Schema<IUser>(
   {

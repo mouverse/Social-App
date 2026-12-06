@@ -1,4 +1,5 @@
-import { IUser, UserModel } from "../../database/models/user.model";
+import { IUser } from "../interfaces";
+import { UserModel } from "../../database/models/user.model";
 import { BaseRepository } from "./base.repository";
 
 class UserRepository extends BaseRepository<IUser> {

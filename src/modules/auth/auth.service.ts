@@ -10,7 +10,8 @@ import {
 } from "../../common/exceptions";
 import { userRepository } from "../../common/repositories";
 import { compare } from "../../common/security";
-import { otpService, TokenPayload, tokenService } from "../../common/services";
+import { TokenPayload } from "../../common/interfaces";
+import { otpService, tokenService } from "../../common/services";
 import { HUser } from "../../database/models";
 import { LoginResponseDto } from "./dto/login-response.dto";
 import { ConfirmEmailDto, LoginDto, ResetPasswordDto, SignupDto } from "./dto/signup.dto";

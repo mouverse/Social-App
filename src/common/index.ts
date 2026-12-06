@@ -1,6 +1,7 @@
 export * from "./enums";
 export * from "./events";
 export * from "./exceptions";
+export * from "./interfaces";
 export * from "./middlewares";
 export * from "./repositories";
 export * from "./security";

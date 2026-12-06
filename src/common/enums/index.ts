@@ -32,3 +32,8 @@ export enum Availability {
   public = "public",
   onlyMe = "onlyMe",
 }
+
+export enum NotificationType {
+  comment = "comment",
+  reply = "reply",
+}
