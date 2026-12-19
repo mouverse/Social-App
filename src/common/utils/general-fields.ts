@@ -16,6 +16,7 @@ export const generalFields = {
     .refine((value) => Buffer.byteLength(value) <= 72, "Password is too long"),
   otp: z.string().regex(/^\d{6}$/, "Code must be 6 digits"),
   phone: z.string().regex(/^(\+20|0)1[0125]\d{8}$/, "Invalid Egyptian phone number"),
+  message: z.string().trim().min(1).max(2000),
   DOB: z.coerce.date().max(new Date(), "Date of birth cannot be in the future"),
 };
 

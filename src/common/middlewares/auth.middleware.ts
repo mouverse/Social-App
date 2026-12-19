@@ -14,7 +14,7 @@ declare global {
   }
 }
 
-export const bearerToken = (req: Request) => {
+export const bearerToken = (req: Pick<Request, "headers">) => {
   const [scheme, token] = req.headers.authorization?.split(" ") ?? [];
   if (scheme !== "Bearer" || !token) throw new UnauthorizedException("Missing token");
   return token;

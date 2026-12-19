@@ -6,3 +6,5 @@ export * from "./token.interface";
 export * from "./response.interface";
 export * from "./email.interface";
 export * from "./repository.interface";
+export * from "./message.interface";
+export * from "./graphql.interface";

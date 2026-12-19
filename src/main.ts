@@ -1,10 +1,12 @@
 import cors from "cors";
 import express from "express";
+import { createHandler } from "graphql-http/lib/use/express";
+import { createServer } from "node:http";
 import { ORIGINS, PORT } from "./config/config.service";
 import { globalErrorHandler } from "./common/middlewares";
 import { cacheService } from "./common/services";
 import { connectDB } from "./database";
-import { authRouter, notificationRouter, postRouter } from "./modules";
+import { authRouter, initGateway, notificationRouter, postRouter, schema } from "./modules";
 
 const bootstrap = async () => {
   await connectDB();
@@ -16,6 +18,7 @@ const bootstrap = async () => {
   app.get("/", (_req, res) => {
     res.json({ message: "server is healthy" });
   });
+  app.all("/graphql", createHandler({ schema, context: (req) => ({ req: req.raw }) }));
   app.use("/auth", authRouter);
   app.use("/post", postRouter);
   app.use("/notification", notificationRouter);
@@ -25,7 +28,9 @@ const bootstrap = async () => {
   });
   app.use(globalErrorHandler);
 
-  app.listen(PORT, () => console.log(`server connected on port ${PORT}`));
+  const server = createServer(app);
+  initGateway(server);
+  server.listen(PORT, () => console.log(`server connected on port ${PORT}`));
 };
 
 bootstrap().catch((error) => {

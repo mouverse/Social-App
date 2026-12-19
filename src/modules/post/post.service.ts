@@ -15,6 +15,10 @@ class PostService {
     return postRepository.paginate({ filter: { createdBy: user._id }, page, limit, populate: [author] });
   }
 
+  feed({ page, limit }: PaginationDto, user: HUser) {
+    return postRepository.paginate({ filter: visiblePostFilter(user._id), page, limit, populate: [author] });
+  }
+
   async get(postId: string, user: HUser) {
     const post = await postRepository.findOne({ _id: postId, ...visiblePostFilter(user._id) }).populate(author);
     if (!post) throw new NotFoundException("Post not found");
