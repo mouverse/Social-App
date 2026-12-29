@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { HUser } from "../../database/models/user.model";
-import { TokenType } from "../enums";
-import { UnauthorizedException } from "../exceptions";
+import { Role, TokenType } from "../enums";
+import { ForbiddenException, UnauthorizedException } from "../exceptions";
 import { TokenPayload } from "../interfaces";
 import { tokenService } from "../services/token.service";
 
@@ -24,5 +24,10 @@ export const auth = async (req: Request, _res: Response, next: NextFunction) => 
   const { user, payload } = await tokenService.verifyToken(bearerToken(req), TokenType.access);
   req.user = user;
   req.token = payload;
+  next();
+};
+
+export const authorization = (roles: Role[]) => (req: Request, _res: Response, next: NextFunction) => {
+  if (!req.user || !roles.includes(req.user.role)) throw new ForbiddenException("Not authorized to access this resource");
   next();
 };

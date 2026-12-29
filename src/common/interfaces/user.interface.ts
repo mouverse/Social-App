@@ -14,6 +14,7 @@ export interface IUser {
   role: Role;
   confirmEmail: boolean;
   changeCredentialsAt?: number;
+  deletedAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;
 }

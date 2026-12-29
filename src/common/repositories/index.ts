@@ -4,3 +4,4 @@ export * from "./post.repository";
 export * from "./comment.repository";
 export * from "./notification.repository";
 export * from "./message.repository";
+export * from "./group.repository";

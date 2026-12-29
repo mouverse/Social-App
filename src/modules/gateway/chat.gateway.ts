@@ -2,11 +2,12 @@ import { Server, Socket } from "socket.io";
 import { ApplicationException } from "../../common/exceptions";
 import { parseInput } from "../../common/utils";
 import { chatService, serializeMessage } from "../chat/chat.service";
-import { sendMessageSchema, typingSchema } from "../chat/chat.validation";
+import { sendGroupMessageSchema, sendMessageSchema, typingSchema } from "../chat/chat.validation";
 
 type Ack = (response: { ok: boolean; message?: string; data?: unknown }) => void;
 
 export const userRoom = (userId: string) => `user:${userId}`;
+export const groupRoom = (groupId: string) => `group:${groupId}`;
 
 const handle =
   (socket: Socket, action: (payload: unknown) => Promise<unknown>) => async (payload: unknown, ack?: Ack) => {
@@ -30,6 +31,16 @@ export const registerChatEvents = (io: Server, socket: Socket) => {
       const dto = parseInput(sendMessageSchema, payload, "payload");
       const message = serializeMessage(await chatService.send(userId, dto));
       io.to(userRoom(dto.receiverId)).emit("new_message", message);
+      return message;
+    }),
+  );
+
+  socket.on(
+    "send_group_message",
+    handle(socket, async (payload) => {
+      const dto = parseInput(sendGroupMessageSchema, payload, "payload");
+      const message = serializeMessage(await chatService.sendGroupMessage(userId, dto));
+      socket.to(groupRoom(dto.groupId)).emit("new_group_message", message);
       return message;
     }),
   );

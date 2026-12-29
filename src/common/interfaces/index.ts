@@ -8,3 +8,5 @@ export * from "./email.interface";
 export * from "./repository.interface";
 export * from "./message.interface";
 export * from "./graphql.interface";
+export * from "./s3.interface";
+export * from "./group.interface";

@@ -16,6 +16,19 @@ class UserRepository extends BaseRepository<IUser> {
   confirmByEmail(email: string) {
     return this.model.updateOne({ email }, { confirmEmail: true });
   }
+  softDelete(id: string) {
+    return this.model.findOneAndUpdate({ _id: id }, { deletedAt: new Date() }, { returnDocument: "after" });
+  }
+  restore(id: string) {
+    return this.model.findOneAndUpdate(
+      { _id: id, deletedAt: { $exists: true } },
+      { $unset: { deletedAt: 1 } },
+      { returnDocument: "after", paranoid: false },
+    );
+  }
+  hardDelete(id: string) {
+    return this.model.findOneAndDelete({ _id: id, deletedAt: { $exists: true } }, { paranoid: false });
+  }
 }
 
 export const userRepository = new UserRepository();

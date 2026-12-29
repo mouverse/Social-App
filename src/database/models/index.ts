@@ -3,3 +3,4 @@ export * from "./post.model";
 export * from "./comment.model";
 export * from "./notification.model";
 export * from "./message.model";
+export * from "./group.model";

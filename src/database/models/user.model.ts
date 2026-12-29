@@ -24,6 +24,7 @@ const userSchema = new Schema<IUser>(
     role: { type: String, enum: Object.values(Role), default: Role.user },
     confirmEmail: { type: Boolean, default: false },
     changeCredentialsAt: { type: Number },
+    deletedAt: { type: Date },
   },
   { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } },
 );
@@ -38,6 +39,14 @@ userSchema
   .get(function (this: IUser) {
     return `${this.firstName} ${this.lastName}`;
   });
+
+userSchema.pre(
+  ["find", "findOne", "findOneAndUpdate", "updateOne", "updateMany", "countDocuments", "deleteOne", "deleteMany"],
+  function () {
+    if (this.getOptions().paranoid === false) return;
+    this.setQuery({ ...this.getQuery(), deletedAt: { $exists: false } });
+  },
+);
 
 userSchema.pre("save", async function () {
   if (this.password && this.isModified("password")) this.password = await hash(this.password);
